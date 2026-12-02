@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowscope</title>
+<meta name="description" content="Flowscope runs CFD solvers and shows their results in one desktop application.">
+<link rel="icon" href="assets/flowscope.ico" sizes="any">
+<link rel="icon" href="assets/flowscope-icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Flowscope home">
+    <img class="brand-mark" src="assets/flowscope-icon.png" alt="" width="40" height="40">
+    <span>FLOWSCOPE</span>
+  </a>
+  <nav>
+    <a href="#features">FEATURES</a>
+    <a href="#download">DOWNLOAD</a>
+  </nav>
+</header>
+
+<!-- 1. hero: a car in moving air -->
+<section class="hero" id="top">
+  <canvas class="clouds" id="clouds"></canvas>
+  <canvas class="streams glow" id="streams-glow"></canvas>
+  <canvas class="streams" id="streams"></canvas>
+  <canvas class="car3d" id="car3d" aria-label="A sports car in moving air" role="img"></canvas>
+  <canvas class="dust" id="dust"></canvas>
+  <h1 class="title" id="title" aria-label="Flowscope">FLOWSCOPE</h1>
+  <button class="scroll-cue" id="scroll-cue" aria-label="Continue">
+    <svg viewBox="0 0 24 14"><path d="M2 2 L12 12 L22 2"/></svg>
+  </button>
+</section>
+
+<!-- 2 and 3 share one sticky stage; scrolling zooms from the plume into the tunnel -->
+<div class="zoom-wrap" id="zoom-wrap">
+  <div class="stage">
+
+    <section class="engine-sec" id="features">
+      <canvas class="engine3d" id="engine3d" aria-hidden="true"></canvas>
+      <canvas class="plume" id="plume" aria-hidden="true"></canvas>
+      <div class="engine-copy">
+        <h2>Run your simulation and see the results in one window.</h2>
+        <p class="lede">Works with OpenFOAM, SU2, Fluent, STAR-CCM+ and Code_Saturne.</p>
+      </div>
+    </section>
+
+    <section class="tunnel-sec" id="download">
+      <canvas class="tunnel" id="tunnel" aria-hidden="true"></canvas>
+      <div class="f1" role="img" aria-label="A Formula 1 car driving through a tunnel">
+        <div class="f1-shake">
+          <div class="f1-shadow"></div>
+          <img class="f1-body" src="assets/f1/f1-front.png" alt="" draggable="false">
+          <canvas class="f1-wheel" id="f1-wheel"></canvas>
+          <div class="f1-gloss"></div>
+        </div>
+      </div>
+      <div class="download">
+        <div class="buttons">
+          <a class="dl" id="dl-win" href="downloads/Flowscope-Beta-26w49a-Windows.zip" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.6 10.4 3.6v7.3H3zM11.4 3.4 21 2v8.9h-9.6zM3 12h7.4v7.4L3 18.4zM11.4 12H21v9.9l-9.6-1.4z"/></svg>
+            <span>Windows 11</span>
+          </a>
+          <a class="dl" id="dl-mac" href="downloads/Flowscope-Beta-26w49a-macOS.zip" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
+            <span>macOS</span>
+          </a>
+          <span class="dl disabled" title="Not available yet" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2 0-3.3 1.7-3.3 4.2 0 1.5.3 2.4-.6 3.9C6.9 12 5.5 14 5.6 16.4c-.9.4-1.8 1.1-1.6 2 .3 1.2 2.3.9 3.2 1.9.8.9 2.3 1.7 3.4.9.6-.4 2.2-.4 2.8 0 1.1.8 2.6 0 3.4-.9.9-1 2.9-.7 3.2-1.9.2-.9-.7-1.6-1.6-2 .1-2.4-1.3-4.4-2.5-6.3-.9-1.5-.6-2.4-.6-3.9C15.3 3.7 14 2 12 2z"/></svg>
+            <span>Linux</span>
+          </span>
+        </div>
+        <p class="dl-label">DOWNLOAD FLOWSCOPE BETA 26W49A</p>
+        <p class="dl-note">Windows 10 and 11 (64-bit), and macOS 12 or later on Apple silicon. On a Mac, the first time you open Flowscope, Control-click it and choose Open, because Apple has not checked this beta yet.</p>
+      </div>
+    </section>
+
+    <div class="flash" id="flash"></div>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
